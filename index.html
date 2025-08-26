@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Razones por las que te amo</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      }
+
+      body {
+        background: linear-gradient(135deg, #5ba4fc 0%, #f5edeb 100%);
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        overflow-x: hidden;
+      }
+
+      .container {
+        max-width: 1000px;
+        width: 100%;
+        background: rgba(255, 255, 255, 0.92);
+        border-radius: 25px;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+        padding: 40px;
+        margin: 20px 0;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .header {
+        text-align: center;
+        margin-bottom: 40px;
+        position: relative;
+      }
+
+      h1 {
+        color: #4377e8;
+        font-size: 3rem;
+        margin-bottom: 15px;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+      }
+
+      .subtitle {
+        color: #777;
+        font-size: 1.3rem;
+        margin-bottom: 25px;
+      }
+
+      .instructions {
+        background: #c2d3fe;
+        padding: 15px;
+        border-radius: 15px;
+        margin: 20px 0;
+        text-align: center;
+        color: #4377e8;
+        font-weight: 500;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+      }
+
+      .instructions i {
+        font-size: 1.5rem;
+      }
+
+      .reasons-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+        gap: 25px;
+        margin-bottom: 40px;
+      }
+
+      .card {
+        height: 280px;
+        perspective: 1000px;
+        cursor: pointer;
+      }
+
+      .card-inner {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        text-align: center;
+        transition: transform 0.8s;
+        transform-style: preserve-3d;
+      }
+
+      .card.flipped .card-inner {
+        transform: rotateY(180deg);
+      }
+
+      .card-front,
+      .card-back {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        backface-visibility: hidden;
+        border-radius: 15px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+      }
+
+      .card-front {
+        background: linear-gradient(145deg, #55b2f0, #d9c9cf);
+        color: rgb(10, 10, 10);
+      }
+
+      .card-back {
+        background: white;
+        color: #333;
+        transform: rotateY(180deg);
+        padding: 20px;
+        text-align: center;
+        overflow-y: auto;
+      }
+
+      .card-number {
+        font-size: 4rem;
+        font-weight: 800;
+        opacity: 0.7;
+        margin-bottom: 10px;
+      }
+
+      .card-text {
+        font-size: 1.8rem;
+        margin-top: 15px;
+      }
+
+      .reason-title {
+        color: #4377e8;
+        font-size: 1.3rem;
+        margin-bottom: 15px;
+        font-weight: 600;
+      }
+
+      .reason-content {
+        color: #555;
+        line-height: 1.5;
+        font-size: 1rem;
+      }
+
+      .final-message {
+        text-align: center;
+        padding: 30px;
+        background: linear-gradient(145deg, #55b2f0, #d9c9cf);
+        border-radius: 20px;
+        margin-top: 30px;
+        color: white;
+        box-shadow: 0 8px 25px rgba(11, 7, 246, 0.3);
+      }
+
+      .final-message h2 {
+        font-size: 2rem;
+        margin-bottom: 20px;
+      }
+
+      .final-message p {
+        line-height: 1.6;
+        font-size: 1.1rem;
+        max-width: 700px;
+        margin: 0 auto;
+      }
+
+      .floating-hearts {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: -1;
+      }
+
+      .floating-heart {
+        position: absolute;
+        font-size: 24px;
+        color: 4377e8;
+        opacity: 0;
+        animation: floatHeart 8s ease-in infinite;
+      }
+
+      @keyframes floatHeart {
+        0% {
+          transform: translateY(100vh) rotate(0deg);
+          opacity: 0.7;
+        }
+        100% {
+          transform: translateY(-100px) rotate(360deg);
+          opacity: 0;
+        }
+      }
+
+      footer {
+        margin-top: 30px;
+        text-align: center;
+        color: white;
+        font-size: 1rem;
+        text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+      }
+
+      .counter {
+        margin-top: 20px;
+        font-size: 1.1rem;
+        color: #439be8;
+        font-weight: 600;
+        text-align: center;
+      }
+
+      @media (max-width: 768px) {
+        .container {
+          padding: 25px;
+          border-radius: 20px;
+        }
+
+        h1 {
+          font-size: 2.2rem;
+        }
+
+        .subtitle {
+          font-size: 1.1rem;
+        }
+
+        .reasons-grid {
+          grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+          gap: 15px;
+        }
+
+        .card {
+          height: 220px;
+        }
+
+        .card-number {
+          font-size: 3rem;
+        }
+
+        .card-text {
+          font-size: 1.4rem;
+        }
+
+        .instructions {
+          font-size: 0.9rem;
+          padding: 12px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="floating-hearts" id="hearts"></div>
+
+    <div class="container">
+      <div class="header">
+        <h1>Razones por las que te amo</h1>
+        <p class="subtitle">Cada día descubro nuevos motivos para amarte más</p>
+
+        <div class="instructions">
+          <i class="fas fa-hand-pointer"></i>
+          <p>Haz clic en cada tarjeta para descubrir una razón</p>
+        </div>
+      </div>
+
+      <div class="reasons-grid">
+        <!-- Razón 1 -->
+        <div class="card">
+          <div class="card-inner">
+            <div class="card-front">
+              <div class="card-number">1</div>
+              <div class="card-text">❤️</div>
+            </div>
+            <div class="card-back">
+              <h3 class="reason-title">Tu sonrisa</h3>
+              <p class="reason-content">
+                Tu sonrisa ilumina mis días más grises y hace que todo parezca
+                mejor. Es lo primero que miro cuando despierto y lo último que
+                recuerdo antes de dormir.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Razón 2 -->
+        <div class="card">
+          <div class="card-inner">
+            <div class="card-front">
+              <div class="card-number">2</div>
+              <div class="card-text">❤️</div>
+            </div>
+            <div class="card-back">
+              <h3 class="reason-title">Tu bondad</h3>
+              <p class="reason-content">
+                La forma en que tratas a los demás, con compasión y empatía, me
+                inspira a ser una mejor persona cada día.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Razón 3 -->
+        <div class="card">
+          <div class="card-inner">
+            <div class="card-front">
+              <div class="card-number">3</div>
+              <div class="card-text">❤️</div>
+            </div>
+            <div class="card-back">
+              <h3 class="reason-title">Tu sentido del humor</h3>
+              <p class="reason-content">
+                Nunca dejas de hacerme reír, incluso en los momentos más
+                difíciles. Tu alegría es contagiosa.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Razón 4 -->
+        <div class="card">
+          <div class="card-inner">
+            <div class="card-front">
+              <div class="card-number">4</div>
+              <div class="card-text">❤️</div>
+            </div>
+            <div class="card-back">
+              <h3 class="reason-title">Cómo me haces sentir</h3>
+              <p class="reason-content">
+                A tu lado me siento completo, aceptado y amado
+                incondicionalmente. Eres mi hogar.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Razón 5 -->
+        <div class="card">
+          <div class="card-inner">
+            <div class="card-front">
+              <div class="card-number">5</div>
+              <div class="card-text">❤️</div>
+            </div>
+            <div class="card-back">
+              <h3 class="reason-title">Tu apoyo incondicional</h3>
+              <p class="reason-content">
+                Siempre estás ahí para mí, en las buenas y en las malas,
+                apoyándome en todos mis sueños y proyectos.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Razón 6 -->
+        <div class="card">
+          <div class="card-inner">
+            <div class="card-front">
+              <div class="card-number">6</div>
+              <div class="card-text">❤️</div>
+            </div>
+            <div class="card-back">
+              <h3 class="reason-title">Tu manera de entender</h3>
+              <p class="reason-content">
+                Me entiendes como nadie más lo ha hecho, a veces incluso mejor
+                de lo que yo me entiendo a mí mismo.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Razón 7 -->
+        <div class="card">
+          <div class="card-inner">
+            <div class="card-front">
+              <div class="card-number">7</div>
+              <div class="card-text">❤️</div>
+            </div>
+            <div class="card-back">
+              <h3 class="reason-title">Tu paciencia</h3>
+              <p class="reason-content">
+                Aun cuando soy difícil de soportar, tienes una paciencia
+                infinita conmigo y nunca dejas de creer en nosotros.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Razón 8 -->
+        <div class="card">
+          <div class="card-inner">
+            <div class="card-front">
+              <div class="card-number">8</div>
+              <div class="card-text">❤️</div>
+            </div>
+            <div class="card-back">
+              <h3 class="reason-title">Tu forma de amar</h3>
+              <p class="reason-content">
+                Amo cómo amas, con todo tu corazón y sin reservas. Eres el
+                ejemplo perfecto de cómo debería ser el amor verdadero.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="counter" id="counter">Has descubierto 0 de 8 razones</div>
+
+      <div class="final-message">
+        <h2>Y lo más importante...</h2>
+        <p>
+          Te amo simplemente por ser tú, por esa persona maravillosa que eres y
+          por cómo haces que cada día a tu lado valga la pena. Eres mi mayor
+          regalo y prometo amarte por el resto de mis días.
+        </p>
+      </div>
+    </div>
+
+    <footer></footer>
+
+    <script>
+      // Crear corazones flotantes
+      function createHearts() {
+        const heartsContainer = document.getElementById('hearts');
+        for (let i = 0; i < 25; i++) {
+          const heart = document.createElement('div');
+          heart.className = 'floating-heart';
+          heart.innerHTML = '❤️';
+          heart.style.left = Math.random() * 100 + '%';
+          heart.style.animationDuration = 6 + Math.random() * 10 + 's';
+          heart.style.animationDelay = Math.random() * 5 + 's';
+          heartsContainer.appendChild(heart);
+        }
+      }
+
+      // Contador de tarjetas descubiertas
+      let discoveredCount = 0;
+      const totalCards = document.querySelectorAll('.card').length;
+      const counterElement = document.getElementById('counter');
+
+      // Configurar el evento de clic para las tarjetas
+      document.querySelectorAll('.card').forEach((card) => {
+        card.addEventListener('click', function () {
+          // Si la tarjeta ya está girada, no hacer nada
+          if (this.classList.contains('flipped')) {
+            return;
+          }
+
+          // Girar la tarjeta
+          this.classList.add('flipped');
+
+          // Incrementar el contador
+          discoveredCount++;
+          updateCounter();
+
+          // Reproducir sonido de giro (opcional)
+          // const flipSound = new Audio('flip-sound.mp3');
+          // flipSound.play();
+        });
+      });
+
+      // Actualizar el contador
+      function updateCounter() {
+        counterElement.textContent = `Has descubierto ${discoveredCount} de ${totalCards} razones`;
+
+        // Cambiar color cuando se descubran todas
+        if (discoveredCount === totalCards) {
+          counterElement.style.color = '#e84393';
+          counterElement.style.fontWeight = 'bold';
+          counterElement.innerHTML = `¡Felicidades! Has descubierto todas las razones ❤️`;
+        }
+      }
+
+      // Inicializar
+      window.addEventListener('load', function () {
+        createHearts();
+        updateCounter();
+      });
+    </script>
+  </body>
+</html>
